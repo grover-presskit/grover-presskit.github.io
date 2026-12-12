@@ -34,7 +34,7 @@
   if (/^https?:/.test(pre)) $('#presave').outerHTML = `<a id="presave" class="btn small presave" href="${esc(pre)}" target="_blank" rel="noopener" aria-label="Fazer o pre-save de Stayin’ Alive">Fazer pre-save</a>`;
 
   const LIST = [
-    { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive-drop1.mp3', art: 'img/fone-800.webp' },
+    { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive-30s.mp3', art: 'img/fone-800.webp' },
     { id: 'feel', title: 'Feel', src: 'audio/feel.mp3', art: 'img/authenticity-800.webp' },
     { id: 'ta-malo', title: 'Ta Malo', src: 'audio/ta-malo.mp3', art: 'img/tenis-800.webp' },
     { id: 'set', title: 'Set do Grover', src: 'audio/set-grover.mp3', art: 'img/cabine-800.webp' }

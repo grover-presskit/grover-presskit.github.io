@@ -234,7 +234,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto}
   .hero-text{position:relative;z-index:1}
   .row .wide{order:-1}
 }
-.credit{flex-basis:100%;font-size:var(--small);color:var(--muted)}
+#visitas::before{content:"·";margin:0 .6em}.credit{flex-basis:100%;font-size:var(--small);color:var(--muted)}
 @media (max-width:1040px){
   .show{grid-template-columns:1fr 1fr}.show-info{order:-1}.show .flyer{order:-2}
   .show video{grid-column:1/-1;height:auto;aspect-ratio:4/5}

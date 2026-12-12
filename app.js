@@ -193,4 +193,15 @@
     es.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty('--d', i * .08 + 's'); e.target.classList.add('in'); io.unobserve(e.target); });
   }, { rootMargin: '0px 0px -6% 0px' });
   $$('.rise').forEach(el => io.observe(el));
+
+  // contador de visitantes: soma uma vez por navegador, só no site publicado; se o serviço falhar, não aparece
+  if (location.hostname === 'grover-presskit.github.io') {
+    let seen = false; try { seen = !!localStorage.getItem('grover-visita'); } catch {}
+    fetch(`https://abacus.jasoncameron.dev/${seen ? 'get' : 'hit'}/grover-presskit.github.io/visitantes`)
+      .then(r => r.ok ? r.json() : Promise.reject()).then(({ value }) => {
+        if (!(value > 0)) return;
+        try { localStorage.setItem('grover-visita', '1'); } catch {}
+        $('#visitas').textContent = value.toLocaleString('pt-BR') + (value === 1 ? ' visitante' : ' visitantes'); $('#visitas').hidden = false;
+      }).catch(() => {});
+  }
 })();

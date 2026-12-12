@@ -27,8 +27,14 @@
     </article>`;
   }).join('') || '<p class="lead">Novas datas em breve. <a href="#contratar">Consulte a disponibilidade</a></p>';
 
+  /* ---------- pre-save: vira botão quando houver link no config.js ---------- */
+  const pre = (window.GROVER_PRESAVE || '').trim(), out = window.GROVER_LANCAMENTO || '';
+  if (out >= today) { $('#lancamento').textContent = 'Lançamento ' + out.split('-').reverse().join('/'); $('#lancamento').hidden = false; }
+  else if (out && !pre) $('#presave').hidden = true;   // depois do lançamento o aviso sai sozinho
+  if (/^https?:/.test(pre)) $('#presave').outerHTML = `<a id="presave" class="btn small presave" href="${esc(pre)}" target="_blank" rel="noopener" aria-label="Fazer o pre-save de Stayin’ Alive">Fazer pre-save</a>`;
+
   const LIST = [
-    { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive.mp3', art: 'img/fone-800.webp' },
+    { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive-drop.mp3', art: 'img/fone-800.webp' },
     { id: 'feel', title: 'Feel', src: 'audio/feel.mp3', art: 'img/authenticity-800.webp' },
     { id: 'ta-malo', title: 'Ta Malo', src: 'audio/ta-malo.mp3', art: 'img/tenis-800.webp' },
     { id: 'set', title: 'Set do Grover', src: 'audio/set-grover.mp3', art: 'img/cabine-800.webp' }

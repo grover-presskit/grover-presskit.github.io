@@ -61,6 +61,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:.95;font-size:var(--
 .track img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 26%}
 .track h3{font-size:clamp(1.75rem,2.8vw,2.75rem);white-space:nowrap;margin-bottom:8px}
 .track-name p,.time{color:var(--muted)}
+.track:has(.presave) .track-name{padding-block:16px}.track-name .launch{white-space:nowrap;color:var(--accent);font-weight:600;margin-top:8px}[hidden]{display:none!important}.presave{margin-top:14px;padding:8px 16px;font-size:var(--small)}span.presave,span.presave:hover{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);cursor:default}
 .time{font-weight:600;white-space:nowrap;min-width:6.2em;text-align:right}
 .wave{position:relative;height:76px;min-width:0}
 .wave canvas{width:100%;height:100%;display:block}
@@ -204,7 +205,9 @@ dialog[open]{display:grid;grid-template-rows:1fr auto}
   .track{grid-template-columns:96px 1fr auto;gap:14px 16px;padding:0 16px 18px 0}
   .track img{grid-row:1;height:96px;min-height:0;aspect-ratio:1}
   .track .play{width:56px;grid-column:3;grid-row:1;align-self:center}
+  .tracks{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:96px minmax(0,1fr) auto}.track img{align-self:start}
   .track-name{grid-column:2;grid-row:1;align-self:center}.track h3{margin-bottom:4px}
+  .track:has(.presave) .track-name{padding-top:14px}.track:has(.presave) .track-name{padding-bottom:0}.track:has(.presave) .play{align-self:start;margin-top:20px}.track .launch{margin-top:6px}.track .presave{margin-top:10px;padding:7px 13px}
   .track .wave{grid-column:1/-1;margin-left:16px;height:60px}.track .time{grid-column:1/-1;text-align:left;margin-left:16px;padding:0}
   .set-head{grid-template-columns:auto 1fr}.set-head .time{grid-column:1/-1;text-align:left}
   .set h2{font-size:2.125rem}
@@ -222,7 +225,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto}
 /* ajustes finos */
 #direto a{white-space:nowrap}
 @media (max-width:1100px) and (min-width:761px){
-  .track{grid-template-rows:1fr 1fr;padding-block:14px;padding-left:14px}
+  .track{grid-template-rows:1fr 1fr;padding-block:14px;padding-left:14px}.track:has(.presave){grid-template-rows:auto auto}.track:has(.presave) .track-name{padding-block:0}
   .track img{height:auto;min-height:0;aspect-ratio:1;align-self:center}
   .track .play{grid-column:2;grid-row:1}.track-name{grid-column:3;grid-row:1}
   .track .time{grid-column:4;grid-row:1}.track .wave{grid-row:2;height:56px}

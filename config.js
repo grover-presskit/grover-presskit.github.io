@@ -4,3 +4,7 @@ window.GROVER_CONTATO = {
   instagram: "",  // sem @. Ex.: "djgrover"
   email: ""       // Ex.: "contato@seudominio.com"
 };
+/* LINK DO PRE-SAVE da música nova. Vazio, o site mostra "Pre-save em breve". */
+window.GROVER_PRESAVE = "";   // Ex.: "https://..."
+/* DATA DO LANÇAMENTO da música nova (ano-mês-dia). Depois do dia, o aviso sai sozinho. */
+window.GROVER_LANCAMENTO = "2026-12-24";

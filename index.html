@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body id="topo">
 <a class="skip" href="#musicas">Pular para o conteúdo</a>
@@ -70,12 +70,10 @@
       <div class="wave" data-wave="feel"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Posição em Feel"></div>
       <p class="time" data-time="feel">3:09</p>
     </article>
-    <article class="track rise">
+    <article class="track out rise">
       <img src="img/tenis-800.webp" width="800" height="1200" loading="lazy" alt="Capa de Ta Malo: Grover sentado, com o tênis vermelho em primeiro plano">
-      <button class="play" type="button" data-play="ta-malo" data-name="Ta Malo" aria-label="Tocar Ta Malo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 3.5v17L21 12z"/></svg></button>
-      <div class="track-name"><h3>Ta Malo</h3><p>Bootleg, radio mix</p></div>
-      <div class="wave" data-wave="ta-malo"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" aria-label="Posição em Ta Malo"></div>
-      <p class="time" data-time="ta-malo">3:15</p>
+      <div class="track-name"><h3>Ta Malo</h3><p>Extraklasse Records, 2026</p></div>
+      <a class="btn small" href="https://open.spotify.com/track/5uzh1lFb0PmUJAvoYB0Wd1" target="_blank" rel="noopener" aria-label="Ouvir Ta Malo no Spotify">Ouvir no Spotify</a>
     </article>
   </div>
 </section>
@@ -94,6 +92,7 @@
         <button type="button" data-jump="0" style="--x:0">0:00</button><button type="button" data-jump="300" style="--x:.1963">5:00</button><button type="button" data-jump="600" style="--x:.3927">10:00</button><button type="button" data-jump="900" style="--x:.589">15:00</button><button type="button" data-jump="1200" style="--x:.7854">20:00</button>
       </div>
     </div>
+    <p class="set-link rise" id="set-sc" hidden><a class="btn" target="_blank" rel="noopener">Ouvir no SoundCloud</a></p>
   </div>
 </section>
 
@@ -189,9 +188,9 @@
 </div>
 
 <audio id="audio" preload="none"></audio>
-<script src="config.js?v=11"></script>
+<script src="config.js?v=12"></script>
 <script src="data.js?v=10"></script>
 <script src="agenda.js?v=10"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

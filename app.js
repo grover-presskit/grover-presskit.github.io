@@ -40,11 +40,10 @@
   const LIST = [
     { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive-30s.mp3', art: 'img/fone-800.webp' },
     { id: 'feel', title: 'Feel', src: 'audio/feel.mp3', art: 'img/authenticity-800.webp' },
-    { id: 'ta-malo', title: 'Ta Malo', src: 'audio/ta-malo.mp3', art: 'img/tenis-800.webp' },
     { id: 'set', title: 'Set do Grover', src: 'audio/set-grover.mp3', art: 'img/cabine-800.webp' }
   ];
   const audio = $('#audio'), bar = $('#bar'), seek = $('#bar-seek');
-  const pos = { feel: 0, 'ta-malo': 0, 'stayin-alive': 0, set: 0 };   // cada faixa lembra onde parou
+  const pos = { feel: 0, 'stayin-alive': 0, set: 0 };   // cada faixa lembra onde parou
   let cur = null;
   const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const playing = id => cur && cur.id === id && !audio.paused;
@@ -168,6 +167,8 @@
   const link = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; return a; };
   if (num) links.push(['https://wa.me/' + num, 'WhatsApp']);
   if (ig) links.push(['https://instagram.com/' + encodeURIComponent(ig), '@' + ig]);
+  if (/^https:/.test(C.soundcloud || '')) links.push([C.soundcloud, 'SoundCloud']);
+  if (/^https:/.test(C.setSoundcloud || '')) { $('#set-sc a').href = C.setSoundcloud; $('#set-sc').hidden = false; }
   if (C.email) links.push(['mailto:' + C.email, C.email]);
   links.forEach(([h, t]) => $('#contatos').append(link(h, t)));
   if (num) $('#direto').append('Prefere falar direto? ', link('https://wa.me/' + num, num.replace(/^55(\d\d)(\d+)(\d{4})$/, '($1) $2-$3')));

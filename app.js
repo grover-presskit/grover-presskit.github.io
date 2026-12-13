@@ -27,15 +27,9 @@
     </article>`;
   }).join('') || '<p class="lead">Novas datas em breve. <a href="#contratar">Consulte a disponibilidade</a></p>';
 
-  /* ---------- lançamento: o pedido da faixa abre pronto no WhatsApp ---------- */
-  const out = window.GROVER_LANCAMENTO || '', zap = ((window.GROVER_CONTATO || {}).whatsapp || '').replace(/\D/g, ''), soon = out >= today;
+  /* ---------- lançamento ---------- */
+  const out = window.GROVER_LANCAMENTO || '', soon = out >= today;
   if (soon) { $('#lancamento').textContent = 'Lançamento ' + out.split('-').reverse().join('/'); $('#lancamento').hidden = false; }
-  if (zap) {
-    const msg = soon ? 'Quero receber a Stayin’ Alive (Grover Bootleg) no lançamento!' : 'Quero receber a Stayin’ Alive (Grover Bootleg)!';
-    $('#presave').href = `https://wa.me/${zap}?text=${encodeURIComponent(msg)}`;
-    if (soon) $('#presave').textContent = 'Quero receber dia ' + out.slice(8) + '/' + out.slice(5, 7);
-    $('#presave').hidden = false;
-  }
 
   const LIST = [
     { id: 'ta-pegando-fogo', title: 'Tá Pegando Fogo', src: 'audio/ta-pegando-fogo-30s.mp3', art: 'img/luz-800.webp' },

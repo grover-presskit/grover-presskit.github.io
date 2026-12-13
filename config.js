@@ -6,5 +6,5 @@ window.GROVER_CONTATO = {
   setSoundcloud: "https://soundcloud.com/grover-527415776/grover-dj-set-house-afro-house",   // link do set. Se trocar o link do perfil, atualize os dois
   email: ""       // Ex.: "contato@seudominio.com"
 };
-/* DATA DO LANÇAMENTO da música nova (ano-mês-dia). O botão "Quero receber" usa o WhatsApp acima. Depois do dia, a data sai sozinha. */
+/* DATA DO LANÇAMENTO da música nova (ano-mês-dia). Depois do dia, a data sai sozinha. */
 window.GROVER_LANCAMENTO = "2026-12-24";

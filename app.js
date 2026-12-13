@@ -27,11 +27,15 @@
     </article>`;
   }).join('') || '<p class="lead">Novas datas em breve. <a href="#contratar">Consulte a disponibilidade</a></p>';
 
-  /* ---------- pre-save: vira botão quando houver link no config.js ---------- */
-  const pre = (window.GROVER_PRESAVE || '').trim(), out = window.GROVER_LANCAMENTO || '';
-  if (out >= today) { $('#lancamento').textContent = 'Lançamento ' + out.split('-').reverse().join('/'); $('#lancamento').hidden = false; }
-  else if (out && !pre) $('#presave').hidden = true;   // depois do lançamento o aviso sai sozinho
-  if (/^https?:/.test(pre)) $('#presave').outerHTML = `<a id="presave" class="btn small presave" href="${esc(pre)}" target="_blank" rel="noopener" aria-label="Fazer o pre-save de Stayin’ Alive">Fazer pre-save</a>`;
+  /* ---------- lançamento: o pedido da faixa abre pronto no WhatsApp ---------- */
+  const out = window.GROVER_LANCAMENTO || '', zap = ((window.GROVER_CONTATO || {}).whatsapp || '').replace(/\D/g, ''), soon = out >= today;
+  if (soon) { $('#lancamento').textContent = 'Lançamento ' + out.split('-').reverse().join('/'); $('#lancamento').hidden = false; }
+  if (zap) {
+    const msg = soon ? 'Quero receber a Stayin’ Alive (Grover Bootleg) no lançamento!' : 'Quero receber a Stayin’ Alive (Grover Bootleg)!';
+    $('#presave').href = `https://wa.me/${zap}?text=${encodeURIComponent(msg)}`;
+    if (soon) $('#presave').textContent = 'Quero receber dia ' + out.slice(8) + '/' + out.slice(5, 7);
+    $('#presave').hidden = false;
+  }
 
   const LIST = [
     { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive-30s.mp3', art: 'img/fone-800.webp' },

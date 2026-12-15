@@ -32,6 +32,7 @@
   if (soon) { $('#lancamento').textContent = 'Lançamento ' + out.split('-').reverse().join('/'); $('#lancamento').hidden = false; }
 
   const LIST = [
+    { id: 'lost-in-the-club', title: 'Lost In The Club', src: 'audio/lost-in-the-club-30s.mp3', art: 'img/maos-800.webp' },
     { id: 'ta-pegando-fogo', title: 'Tá Pegando Fogo', src: 'audio/ta-pegando-fogo-30s.mp3', art: 'img/luz-800.webp' },
     { id: 'stayin-alive', title: 'Stayin’ Alive', src: 'audio/stayin-alive-30s.mp3', art: 'img/fone-800.webp' },
     { id: 'feel', title: 'Feel', src: 'audio/feel.mp3', art: 'img/authenticity-800.webp' },
@@ -39,7 +40,7 @@
     { id: 'set', title: 'Set do Grover', src: 'audio/set-grover.mp3', art: 'img/cabine-800.webp' }
   ];
   const audio = $('#audio'), bar = $('#bar'), seek = $('#bar-seek');
-  const pos = { 'ta-pegando-fogo': 0, feel: 0, 'stayin-alive': 0, 'ta-malo': 0, set: 0 };   // cada faixa lembra onde parou
+  const pos = { 'lost-in-the-club': 0, 'ta-pegando-fogo': 0, feel: 0, 'stayin-alive': 0, 'ta-malo': 0, set: 0 };   // cada faixa lembra onde parou
   let cur = null;
   const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const playing = id => cur && cur.id === id && !audio.paused;

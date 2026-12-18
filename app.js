@@ -46,7 +46,7 @@
     { id: 'lost-in-the-club', title: 'Lost In The Club', mix: 'Original mix', soon: true, src: 'audio/lost-in-the-club-30s.mp3', art: 'img/maos-800.webp' },
     { id: 'ta-pegando-fogo', title: 'Tá Pegando Fogo', mix: 'Original mix', soon: true, src: 'audio/ta-pegando-fogo-30s.mp3', art: 'img/luz-800.webp' },
     { id: 'stayin-alive', title: 'Stayin’ Alive', out: true, src: 'audio/stayin-alive-30s.mp3', art: 'img/fone-800.webp' },
-    { id: 'ta-malo', title: 'Ta Malo', mix: 'Syrius, TILTY bootleg', src: 'audio/ta-malo.mp3', art: 'img/tenis-800.webp' },
+    { id: 'ta-malo', title: 'Ta Malo', mix: 'Syrius, TILTY bootleg', src: 'audio/ta-malo.mp3', art: 'img/lado-800.webp' },
     { id: 'set', title: 'DJ set', src: 'audio/set-tilty.mp3', art: 'img/cabine-800.webp' }
   ];
   $('#tracks').innerHTML = LIST.filter(t => t.id !== 'set').map(t => `<article class="track rise">
@@ -182,14 +182,15 @@
   });
 
   /* ---------- fotos: arquivo e proporção (nomes e descrições ficam no i18n.js, na mesma ordem) ---------- */
+  // 'corte': a miniatura é um recorte em pé; a foto inteira, deitada, abre ampliada
   const ROWS = [
-    [['luz', .6667], ['mesa', 1.5], ['cadeira', .6667]],
-    [['cabine', 1.5], ['fone', .6667], ['maos', .6667], ['tenis', .6667]]
+    [['oculos', 1.5], ['bracos', .6667, 'corte'], ['lado', .6667, 'corte'], ['luz', .6667]],
+    [['mesa', 1.5], ['fone', .6667], ['maos', .6667], ['cabine', 1.5]]
   ];
   const ALL = ROWS.flat();
   $('#wall').innerHTML = ROWS.map(r => `<div class="row">${r.map(p => {
-    const [f, k] = p, wide = k > 1;
-    return `<button type="button" class="rise${wide ? ' wide' : ''}" style="--r:${k}" data-foto="${ALL.indexOf(p)}"><img src="img/${f}-800.webp" srcset="img/${f}-800.webp 800w, img/${f}-full.webp ${wide ? 2400 : 1600}w" sizes="(max-width:760px) ${wide ? 100 : 50}vw, ${wide ? 52 : 25}vw" width="${wide ? 1200 : 800}" height="${wide ? 800 : 1200}" loading="lazy" alt=""></button>`;
+    const [f, k, cut] = p, wide = k > 1;
+    return `<button type="button" class="rise${wide ? ' wide' : ''}" style="--r:${k}" data-foto="${ALL.indexOf(p)}"><img src="img/${f}-800.webp" srcset="img/${f}-800.webp 800w${cut ? '' : `, img/${f}-full.webp ${wide ? 2400 : 1600}w`}" sizes="(max-width:760px) ${wide ? 100 : 50}vw, ${wide ? 52 : 25}vw" width="${wide ? 1200 : 800}" height="${wide ? 800 : 1200}" loading="lazy" alt=""></button>`;
   }).join('')}</div>`).join('');
   const dlg = $('#luz'); let at = 0;
   function photo(i) {
